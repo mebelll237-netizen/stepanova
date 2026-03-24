@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Домашние продукты | ИП Степанова — Натуральные продукты питания</title>
+    <!-- Google Fonts: современная и дружелюбная типографика -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFCF7;
+            color: #2A2A28;
+            scroll-behavior: smooth;
+            line-height: 1.45;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0ECE3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C3A66F;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Hero секция — тёплый градиент «вкусный» */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(125deg, #F9E7C2 0%, #F5DEB3 30%, #F0D89E 100%);
+            color: #3D2B1A;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: radial-gradient(circle at 15% 30%, rgba(255,215,150,0.5) 1.5%, transparent 2%),
+                              radial-gradient(circle at 85% 70%, rgba(210,160,90,0.4) 1.2%, transparent 1.8%);
+            background-size: 48px 48px, 60px 60px;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 110px;
+            background: linear-gradient(to top, #FFFCF7, transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeUp 0.85s ease-out;
+        }
+
+        .hero-badge {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: rgba(100, 70, 40, 0.12);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(100, 70, 40, 0.25);
+            color: #5A3E24;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            color: #2C2418;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 400;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+            color: #4A3722;
+        }
+
+        .btn-outline-dark {
+            display: inline-block;
+            padding: 14px 42px;
+            border: 1.8px solid #6E4F2E;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #5A3A1C;
+            text-decoration: none;
+            transition: all 0.35s ease;
+            background: rgba(255,245,225,0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline-dark:hover {
+            background: #6E4F2E;
+            color: #FFF5E6;
+            border-color: #6E4F2E;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px -10px rgba(0,0,0,0.2);
+        }
+
+        /* Навигация (светлая адаптивная) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 250, 240, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 12px 0;
+            border-bottom: 1px solid #F0E1CE;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #5C3E21;
+            letter-spacing: 0px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .navbar.scrolled .logo {
+            color: #4F351B;
+        }
+        .nav-links a {
+            color: #5C3E21;
+            margin-left: 34px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #C9A86B;
+            color: #A97C47;
+        }
+        .navbar.scrolled .nav-links a {
+            color: #4A311A;
+        }
+
+        /* Общие секции */
+        section {
+            padding: 100px 0;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 18px;
+            color: #7C5A3A;
+            letter-spacing: -0.2px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #8E795D;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Карточки продуктов */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            overflow: hidden;
+            width: 320px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #F2E3D2;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 38px -14px rgba(0,0,0,0.12);
+            border-color: #E6D1B5;
+        }
+        .card-graphic {
+            height: 200px;
+            background: #FCF3E6;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 2px solid #F3E5D4;
+        }
+        .card-graphic i {
+            font-size: 4rem;
+            color: #CCB28B;
+            transition: 0.2s;
+        }
+        .card:hover .card-graphic i {
+            color: #AF8E62;
+            transform: scale(1.05);
+        }
+        .card-graphic::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(190, 155, 100, 0.05) 0px, rgba(190, 155, 100, 0.05) 2px, transparent 2px, transparent 10px);
+            pointer-events: none;
+        }
+        .card-content {
+            padding: 28px 24px 32px;
+        }
+        .card h3 {
+            font-size: 1.7rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #7C5A3A;
+        }
+        .card p {
+            color: #6B5A48;
+            line-height: 1.45;
+            margin-bottom: 22px;
+        }
+        .badge-product {
+            display: inline-block;
+            background: #F8EFE2;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #B48B54;
+        }
+
+        /* Преимущества/особенности */
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: center;
+        }
+        .feature-item {
+            text-align: center;
+            max-width: 260px;
+            background: transparent;
+        }
+        .feature-icon {
+            font-size: 2.4rem;
+            background: #FDF5EA;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 60px;
+            margin: 0 auto 22px;
+            color: #C2A16B;
+            transition: all 0.2s;
+        }
+        .feature-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #7D5D3C;
+        }
+
+        /* Секция О нас / философия еды */
+        .about-quote {
+            background: #FDF6EC;
+            border-radius: 48px;
+            padding: 64px 48px;
+            text-align: center;
+            box-shadow: 0 8px 20px -12px rgba(0,0,0,0.05);
+            border: 1px solid #F0E2D2;
+        }
+        .about-quote i {
+            font-size: 2.6rem;
+            color: #C7A86B;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .about-quote p {
+            font-size: 1.55rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #5F4A31;
+            line-height: 1.4;
+        }
+
+        /* Галерея — абстрактные узоры с продуктами */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .gallery-item {
+            border-radius: 28px;
+            height: 260px;
+            background: #F8EFE3;
+            position: relative;
+            transition: all 0.35s ease;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #EBDDCB;
+        }
+        .gallery-item:hover {
+            transform: scale(1.01);
+            background: #FBF1E2;
+            border-color: #DDC8AE;
+        }
+        .pattern-1 {
+            background: linear-gradient(125deg, #F5E7D6, #FDF0E0);
+            position: relative;
+        }
+        .pattern-1::after {
+            content: "🍯";
+            font-size: 3.8rem;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.4;
+        }
+        .pattern-2 {
+            background: repeating-linear-gradient(45deg, #F5E5D2 0px, #F5E5D2 2px, #FFF5E8 2px, #FFF5E8 18px);
+        }
+        .pattern-3 {
+            background: radial-gradient(circle at 20% 30%, #F4E3D0 2%, transparent 2.5%), radial-gradient(circle at 80% 70%, #EBD7BD 1.8%, transparent 2%);
+            background-size: 40px 40px, 50px 50px;
+            background-color: #FCF2E4;
+        }
+        .pattern-4 {
+            background: #FAEFE1;
+            position: relative;
+        }
+        .pattern-4::before {
+            content: "🥖";
+            font-size: 3.2rem;
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            opacity: 0.5;
+        }
+        .pattern-5 {
+            background: linear-gradient(0deg, #F0DFCC, #FCF0E1);
+            position: relative;
+        }
+        .pattern-5::after {
+            content: "🧀";
+            font-size: 3rem;
+            top: 20px;
+            right: 25px;
+            position: absolute;
+            opacity: 0.45;
+        }
+        .pattern-6 {
+            background: repeating-linear-gradient(90deg, #F2E2CF, #F2E2CF 15px, #FCF1E4 15px, #FCF1E4 30px);
+        }
+
+        footer {
+            background: #2A241C;
+            color: #E5DBCE;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            letter-spacing: 0px;
+            color: #F5E2C8;
+        }
+        .footer-copy {
+            font-size: 0.85rem;
+            border-top: 1px solid #4D4135;
+            display: inline-block;
+            padding-top: 28px;
+            margin-top: 28px;
+            width: 100%;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            font-size: 1.3rem;
+            margin: 20px 0 10px;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.2rem; }
+            .hero p { font-size: 1rem; }
+            .container { padding: 0 20px; }
+            section { padding: 70px 0; }
+            .section-title { font-size: 2.4rem; }
+            .nav-links a { margin-left: 18px; font-size: 0.8rem; }
+            .about-quote p { font-size: 1.25rem; }
+            .about-quote { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">Домашний Ларец</a>
+        <div class="nav-links">
+            <a href="#products">Наша выпечка</a>
+            <a href="#delivery">Преимущества</a>
+            <a href="#about">О производстве</a>
+            <a href="#gallery">Настроение</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero блок — Продукты питания -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">ИП Степанова • Натуральные продукты питания</div>
+        <h1>Домашний вкус с любовью</h1>
+        <p>Натуральные хлебобулочные изделия, молочные продукты ручной работы, фермерские деликатесы. Всё как из русской печи — только полезнее и ближе.</p>
+        <a href="#products" class="btn-outline-dark">Посмотреть каталог</a>
+    </div>
+</section>
+
+<!-- Продукты питания: выпечка, молочка, фермерское -->
+<section id="products">
+    <div class="container">
+        <div class="section-title">Свежая выпечка & фермерские продукты</div>
+        <div class="section-sub">Ежедневно с 8 утра — только натуральные ингредиенты, без консервантов и усилителей вкуса</div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-bread-slice"></i></div>
+                <div class="card-content">
+                    <h3>Ржаной заварной</h3>
+                    <p>Хлеб на закваске по старинному рецепту. Хрустящая корочка, мякиш с ароматом солода и тмина.</p>
+                    <div class="badge-product">🔸 бездрожжевой</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-cheese"></i></div>
+                <div class="card-content">
+                    <h3>Сыры из парного молока</h3>
+                    <p>Камамбер, мягкий творожный сыр с зеленью, адыгейский — от местных фермеров. Нежный вкус.</p>
+                    <div class="badge-product">🥛 пастеризация щадящая</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-jar"></i></div>
+                <div class="card-content">
+                    <h3>Медовые традиции</h3>
+                    <p>Липовый, горный, с прополисом. Собственная пасека ИП Степанова и ручной сбор в экологически чистом районе.</p>
+                    <div class="badge-product">🍯 эко-сертификат</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-graphic"><i class="fas fa-apple-alt"></i></div>
+                <div class="card-content">
+                    <h3>Натуральные десерты</h3>
+                    <p>Пироги с ягодами, творожные запеканки, пряники на меду. Вкус, как у бабушки в деревне.</p>
+                    <div class="badge-product">🍎 без маргарина</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества: свежесть, качество, доставка -->
+<section id="delivery" style="background-color: #FFFCF8;">
+    <div class="container">
+        <div class="section-title">Почему выбирают нас?</div>
+        <div class="section-sub">Домашняя еда — это залог вашего здоровья и удовольствия</div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                <h4>100% натурально</h4>
+                <p>Никакой химии, только мука высших сортов, фермерские яйца, сливочное масло и деревенское молоко.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                <h4>Доставка свежести</h4>
+                <p>Привозим заказы с 8 до 20 часов. Хлеб горячим, сыры — в термосумках, чтобы сохранить вкус.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h4>Ручная работа</h4>
+                <p>Каждый пирог, каждая буханка — созданы с вниманием к деталям. Маленькая пекарня с большой душой.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-store"></i></div>
+                <h4>Точки самовывоза</h4>
+                <p>Сеть фирменных лавок в центре города и фермерские ярмарки каждую субботу. Ждём вас!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- О нас: философия и ценности -->
+<section id="about">
+    <div class="container">
+        <div class="about-quote">
+            <i class="fas fa-quote-right"></i>
+            <p>«ИП Степанова — это семейные традиции, проверенные рецепты и трепетное отношение к каждому продукту. Мы знаем, что настоящая еда объединяет и дарит тепло. Никаких компромиссов со вкусом, только чистое питание для вас и ваших близких.»</p>
+            <div style="margin-top: 28px; font-style: normal; font-weight: 400; letter-spacing: 0.3px;">— Степанова Е.А., основатель пекарни «Домашний Ларец»</div>
+        </div>
+    </div>
+</section>
+
+<!-- Галерея абстрактных фактур + еда без картинок, но с символами -->
+<section id="gallery" style="background: #FEF9F0;">
+    <div class="container">
+        <div class="section-title">Домашняя атмосфера</div>
+        <div class="section-sub">Аромат свежей выпечки, уют и забота в каждой детали</div>
+        <div class="gallery">
+            <div class="gallery-item pattern-1"></div>
+            <div class="gallery-item pattern-2"></div>
+            <div class="gallery-item pattern-3"></div>
+            <div class="gallery-item pattern-4"></div>
+            <div class="gallery-item pattern-5"></div>
+            <div class="gallery-item pattern-6"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Футер с упоминанием ИП и продуктов питания -->
+<footer>
+    <div class="container">
+        <div class="footer-logo">Домашний Ларец | ИП Степанова</div>
+        <p style="max-width: 550px; margin: 0 auto 16px; font-weight: 300;">Натуральные продукты питания: выпечка, сыры, мёд, молочная продукция и десерты ручной работы. Доставляем свежесть каждый день.</p>
+        <div class="social-icons">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-telegram"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="footer-copy">
+            © 2026 ИП Степанова • Продукты питания • Всё сделано с заботой о вашем здоровье
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Навбар при скролле
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 45) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+    // Плавный скролл для всех якорей
+    document.querySelectorAll('.nav-links a, .hero .btn-outline-dark').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash && hash !== '#' && hash.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if (target) {
+                    const offset = 75;
+                    const elementPos = target.getBoundingClientRect().top + window.pageYOffset;
+                    window.scrollTo({ top: elementPos - offset, behavior: 'smooth' });
+                }
+            } else if (hash === '#') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+    document.querySelector('.logo').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
